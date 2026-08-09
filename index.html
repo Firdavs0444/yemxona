@@ -1,0 +1,3242 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>Chorva Yemi Kassa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Tahrirlash tugmasi */
+        .product-edit-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+
+            border: 1px solid rgba(184, 145, 76, .45);
+            background: rgba(184, 145, 76, .08);
+            color: var(--brass);
+
+            padding: 6px 10px;
+            border-radius: 8px;
+
+            font-family: 'Manrope', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+
+            cursor: pointer;
+            transition:
+                background .18s ease,
+                color .18s ease,
+                border-color .18s ease,
+                transform .18s ease;
+        }
+
+        .product-edit-btn:hover {
+            background: var(--brass);
+            color: #fff;
+            border-color: var(--brass);
+            transform: translateY(-1px);
+        }
+
+        .product-edit-btn:active {
+            transform: scale(.96);
+        }
+
+        .card {
+            position: relative;
+        }
+
+        /* Telefon uchun */
+        @media(max-width:700px) {
+            .product-edit-btn {
+                top: 9px;
+                right: 9px;
+                padding: 7px 10px;
+                font-size: 10px;
+                border-radius: 8px;
+            }
+        }
+
+        :root {
+            --ink: #1B2A20;
+            --ink-2: #25392C;
+            --paper: #EFE7D2;
+            --paper-2: #E4D8B8;
+            --paper-3: #D8CBA4;
+            --brass: #B9852E;
+            --brass-lt: #E0AE55;
+            --plus: #2F6B4F;
+            --plus-lt: #3E8A66;
+            --minus: #A23E34;
+            --minus-lt: #C24E42;
+            --line: #C4B48A;
+            --ink-text: #241C10;
+            --muted: #6B6047;
+            --radius: 14px;
+            --shadow: 0 6px 18px rgba(27, 42, 32, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink-text);
+            font-family: 'Manrope', sans-serif;
+            min-height: 100vh;
+            padding-bottom: 120px;
+        }
+
+        ::selection {
+            background: var(--brass-lt);
+            color: var(--ink);
+        }
+
+        /* ---------- HEADER / LEDGER ---------- */
+        header.top {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 18px 20px 26px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .brandrow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            font-size: 15px;
+            text-transform: uppercase;
+            color: var(--brass-lt);
+        }
+
+        .brand .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--plus-lt);
+            box-shadow: 0 0 8px var(--plus-lt);
+        }
+
+        .hist-btn {
+            background: transparent;
+            border: 1.5px solid rgba(239, 231, 210, 0.35);
+            color: var(--paper);
+            padding: 8px 14px;
+            border-radius: 100px;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .hist-btn:hover {
+            border-color: var(--brass-lt);
+            color: var(--brass-lt);
+        }
+
+        .top-stats {
+            display: flex;
+            align-items: stretch;
+            gap: 10px;
+            margin: 2px 0 14px;
+            flex-wrap: wrap;
+        }
+
+        .top-stat {
+            min-width: 120px;
+            padding: 9px 13px;
+            border: 1px solid rgba(239, 231, 210, .22);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .045);
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .top-stat-label {
+            color: rgba(239, 231, 210, .58);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .top-stat b {
+            color: var(--brass-lt);
+            font-family: 'Space Mono', monospace;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .top-stat-total {
+            min-width: 180px;
+        }
+
+        .ledger {
+            text-align: left;
+        }
+
+        .ledger .label {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(239, 231, 210, 0.55);
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .ledger .amount {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: clamp(34px, 9vw, 54px);
+            letter-spacing: 1px;
+            color: var(--brass-lt);
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+            transition: opacity .25s ease;
+        }
+
+        .ledger .amount .sum {
+            transition: transform .2s ease;
+        }
+
+        .ledger .amount .cur {
+            font-size: 0.42em;
+            color: rgba(239, 231, 210, 0.6);
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+        }
+
+        .ledger .sub {
+            margin-top: 4px;
+            font-size: 12.5px;
+            color: rgba(239, 231, 210, 0.5);
+        }
+
+        .pulse {
+            animation: pulse .4s ease;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            30% {
+                transform: scale(1.06);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* torn receipt edge */
+        .tear {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 14px;
+            background:
+                linear-gradient(135deg, var(--paper) 7px, transparent 0) 0 0,
+                linear-gradient(-135deg, var(--paper) 7px, transparent 0) 0 0;
+            background-size: 14px 14px;
+            background-repeat: repeat-x;
+        }
+
+        /* ---------- CONTROLS ---------- */
+        .controls {
+            max-width: 1100px;
+            margin: 22px auto 10px;
+            padding: 10px 18px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(239, 231, 210, .96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(47, 55, 42, .10);
+        }
+
+        .search-wrap {
+            flex: 1;
+            min-width: 180px;
+            position: relative;
+        }
+
+        .search-wrap input {
+            width: 100%;
+            padding: 12px 14px 12px 38px;
+            border-radius: 100px;
+            border: 1.5px solid var(--line);
+            background: var(--paper-2);
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            color: var(--ink-text);
+            outline: none;
+        }
+
+        .search-wrap input:focus {
+            border-color: var(--brass);
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: .5;
+        }
+
+        .add-btn {
+            background: var(--ink);
+            color: var(--paper);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: .15s;
+            white-space: nowrap;
+        }
+
+        .add-btn:hover {
+            background: var(--ink-2);
+        }
+
+        .add-btn .plus-ico {
+            color: var(--brass-lt);
+            font-size: 17px;
+        }
+
+        .add-btn.cash {
+            background: var(--brass);
+            color: #fff;
+        }
+
+        .add-btn.cash:hover {
+            background: var(--brass-lt);
+        }
+
+        .add-btn.cash .plus-ico {
+            color: #fff;
+        }
+
+        /* ---------- PRODUCT GRID ---------- */
+        .grid {
+            max-width: 1100px;
+            margin: 10px auto;
+            padding: 6px 18px 18px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--paper-2);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 16px;
+            position: relative;
+            transition: .15s;
+        }
+
+        .card.has-qty {
+            background: #F4EED8;
+            border-color: var(--brass);
+            box-shadow: var(--shadow);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .card-name {
+            font-weight: 800;
+            font-size: 16px;
+            line-height: 1.25;
+            padding-right: 4px;
+        }
+
+        .unit-badge {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 3px 8px;
+            border-radius: 100px;
+            background: var(--ink);
+            color: var(--paper);
+            flex-shrink: 0;
+        }
+
+        .edit-ico {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            opacity: .45;
+            padding: 4px;
+            transition: .15s;
+        }
+
+        .edit-ico:hover {
+            opacity: 1;
+        }
+
+        .card-price {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--ink-text);
+        }
+
+        .card-price span {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 500;
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        .card-stock {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+            margin-bottom: 12px;
+        }
+
+        .card-stock b {
+            color: var(--ink-text);
+        }
+
+        .qty-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .stepper {
+            display: flex;
+            align-items: center;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .stepper button {
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: transparent;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .12s;
+        }
+
+        .stepper button.minus {
+            color: var(--minus);
+        }
+
+        .stepper button.minus:hover {
+            background: var(--minus);
+            color: #fff;
+        }
+
+        .stepper button.plus {
+            color: var(--plus);
+        }
+
+        .stepper button.plus:hover {
+            background: var(--plus);
+            color: #fff;
+        }
+
+        .stepper .qty {
+            min-width: 44px;
+            text-align: center;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: text;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+            padding: 0 4px;
+            height: 34px;
+            line-height: 34px;
+        }
+
+        .card-subtotal {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 13.5px;
+            color: var(--brass);
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 50px 16px;
+            color: var(--muted);
+        }
+
+        .empty-state b {
+            display: block;
+            color: var(--ink-text);
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        /* ---------- CART BAR ---------- */
+        .cartbar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 20;
+            transform: translateY(110%);
+            transition: transform .25s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .cartbar.show {
+            transform: translateY(0);
+        }
+
+        .cartbar.is-closed {
+            transform: translateY(110%);
+        }
+
+        .cartbar-inner {
+            position: relative;
+        }
+
+        .cartbar-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border: 1px solid rgba(239, 231, 210, 0.28);
+            border-radius: 50%;
+            background: rgba(239, 231, 210, 0.08);
+            color: var(--paper);
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 5;
+            display: grid;
+            place-items: center;
+            transition: .18s ease;
+        }
+
+        .cartbar-close:hover {
+            background: rgba(239, 231, 210, 0.18);
+            transform: scale(1.05);
+        }
+
+        .cartbar-toggle {
+            position: fixed;
+            left: 50%;
+            bottom: 10px;
+            transform: translateX(-50%);
+            z-index: 30;
+            width: 48px;
+            height: 38px;
+            border: 1px solid rgba(239, 231, 210, 0.35);
+            border-radius: 14px 14px 10px 10px;
+            background: var(--ink);
+            color: var(--brass-lt);
+            font-size: 25px;
+            font-weight: 900;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,.28);
+            display: none;
+            place-items: center;
+        }
+
+        .cartbar-toggle.show {
+            display: grid;
+        }
+
+        .cartbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--ink);
+            color: var(--paper);
+            border-radius: 18px 18px 0 0;
+            padding: 14px 18px 18px;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .tear-top {
+            position: relative;
+            height: 0;
+        }
+
+        .tear-top::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -13px;
+            height: 14px;
+            background:
+                linear-gradient(45deg, var(--ink) 7px, transparent 0) 0 0,
+                linear-gradient(-45deg, var(--ink) 7px, transparent 0) 0 0;
+            background-size: 14px 14px;
+            background-repeat: repeat-x;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .cart-items {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed rgba(239, 231, 210, 0.25);
+        }
+
+        .cart-chip {
+            flex-shrink: 0;
+            background: rgba(239, 231, 210, 0.08);
+            border: 1px solid rgba(239, 231, 210, 0.2);
+            border-radius: 100px;
+            padding: 6px 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            white-space: nowrap;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .cart-chip .q {
+            font-family: 'Space Mono', monospace;
+            color: var(--brass-lt);
+        }
+
+        .cart-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cart-total {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--brass-lt);
+        }
+
+        .cart-total .lbl {
+            display: block;
+            font-family: 'Manrope', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(239, 231, 210, 0.5);
+            margin-bottom: 2px;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1.5px solid rgba(239, 231, 210, 0.3);
+            color: var(--paper);
+            padding: 12px 16px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+
+        .btn-cancel:hover {
+            border-color: var(--minus-lt);
+            color: var(--minus-lt);
+        }
+
+        .btn-debt {
+            background: transparent;
+            border: 1.5px solid var(--brass-lt);
+            color: var(--brass-lt);
+            padding: 12px 16px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+
+        .btn-debt:hover {
+            background: var(--brass-lt);
+            color: var(--ink);
+        }
+
+        .btn-pay {
+            background: var(--plus);
+            border: none;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 100px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: .15s;
+        }
+
+        .btn-pay:hover {
+            background: var(--plus-lt);
+        }
+
+        /* ---------- MODAL ---------- */
+
+        body.modal-open { overflow: hidden; }
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(27, 42, 32, 0.55);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 5000;
+            padding: 0;
+        }
+
+        .overlay.show {
+            display: flex;
+        }
+
+        @media(min-width:640px) {
+            .overlay {
+                align-items: center;
+            }
+        }
+
+        .modal {
+            background: var(--paper);
+            width: 100%;
+            max-width: 440px;
+            border-radius: 18px 18px 0 0;
+            padding: 22px 20px 24px;
+            max-height: 88vh;
+            overflow-y: auto;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        @media(min-width:640px) {
+            .modal {
+                border-radius: 18px;
+            }
+        }
+
+        .modal h2 {
+            margin: 0 0 18px;
+            font-size: 19px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal h2 button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--line);
+            background: var(--paper-2);
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            color: var(--ink-text);
+            outline: none;
+        }
+
+        .field input:focus {
+            border-color: var(--brass);
+        }
+
+        .unit-switch {
+            display: flex;
+            background: var(--paper-2);
+            border: 1.5px solid var(--line);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .unit-switch button {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            color: var(--muted);
+            transition: .15s;
+        }
+
+        .unit-switch button.active {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: var(--plus);
+            color: #fff;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 14.5px;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--plus-lt);
+        }
+
+        .btn-danger {
+            background: transparent;
+            border: 1.5px solid var(--minus);
+            color: var(--minus);
+            padding: 13px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+
+        .btn-danger:hover {
+            background: var(--minus);
+            color: #fff;
+        }
+
+        /* history */
+        .tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .tabs button {
+            flex: 1;
+            padding: 9px;
+            border-radius: 100px;
+            border: 1.5px solid var(--line);
+            background: var(--paper-2);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .tabs button.active {
+            background: var(--ink);
+            color: var(--paper);
+            border-color: var(--ink);
+        }
+
+        .day-row {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            background: var(--paper-2);
+        }
+
+        .day-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 14px;
+            cursor: pointer;
+        }
+
+        .day-head .d {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .day-head .t {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            color: var(--brass);
+        }
+
+        .day-body {
+            display: none;
+            padding: 0 14px 12px;
+            border-top: 1px dashed var(--line);
+        }
+
+        .day-body.open {
+            display: block;
+        }
+
+        .receipt {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 13px;
+        }
+
+        .receipt:last-child {
+            border-bottom: none;
+        }
+
+        .receipt .rtime {
+            color: var(--muted);
+            font-size: 11.5px;
+            margin-bottom: 4px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .receipt .ritem {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+        }
+
+        .receipt .rtotal {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            margin-top: 4px;
+            padding-top: 4px;
+            border-top: 1px dashed var(--line);
+        }
+
+        .no-data {
+            text-align: center;
+            color: var(--muted);
+            padding: 30px 10px;
+            font-size: 13.5px;
+        }
+
+        .receipt.manual {
+            background: rgba(185, 133, 46, 0.08);
+            border-radius: 8px;
+            padding: 10px;
+            border-bottom: none;
+            margin-bottom: 6px;
+        }
+
+        .receipt.manual .rtag {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--brass);
+            color: #fff;
+            padding: 2px 7px;
+            border-radius: 100px;
+            margin-bottom: 5px;
+        }
+
+        .sold-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .sold-summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .sold-summary-row .nm {
+            font-weight: 700;
+        }
+
+        .sold-summary-row .qv {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .sold-summary-row .rv {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            color: var(--brass);
+        }
+
+        .sold-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 13px;
+        }
+
+        .sold-line:last-child {
+            border-bottom: none;
+        }
+
+        .sold-line .sl-name {
+            font-weight: 700;
+        }
+
+        .sold-line .sl-meta {
+            font-size: 11.5px;
+            color: var(--muted);
+            font-family: 'Space Mono', monospace;
+        }
+
+        .sold-line .sl-amt {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            color: var(--brass);
+            white-space: nowrap;
+        }
+
+        .debtor-card {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            padding: 14px;
+            background: var(--paper-2);
+        }
+
+        .debtor-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .debtor-name {
+            font-weight: 800;
+            font-size: 14.5px;
+        }
+
+        .debtor-date {
+            font-size: 11px;
+            color: var(--muted);
+            font-family: 'Space Mono', monospace;
+            margin-top: 2px;
+        }
+
+        .debtor-note {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .debtor-items {
+            font-size: 12.5px;
+            color: var(--ink-text);
+            opacity: .85;
+            margin-bottom: 10px;
+        }
+
+        .debtor-items div {
+            display: flex;
+            justify-content: space-between;
+            padding: 1px 0;
+        }
+
+        .debtor-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .debtor-total {
+            font-family: 'Space Mono', monospace;
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--brass);
+        }
+
+        .btn-settle {
+            background: var(--plus);
+            color: #fff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+        }
+
+        .btn-settle:hover {
+            background: var(--plus-lt);
+        }
+
+        .debt-total-banner {
+            background: var(--ink);
+            color: var(--brass-lt);
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .payment-label {
+            align-self: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: rgba(239, 231, 210, 0.55);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .btn-card {
+            background: #315B83;
+            border: none;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 100px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: .15s;
+        }
+
+        .btn-card:hover {
+            background: #3F74A5;
+        }
+
+        .kg-qty-wrap {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .kg-qty-input {
+            width: 72px;
+            height: 34px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: var(--paper);
+            color: var(--ink-text);
+            text-align: center;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .kg-qty-input:focus {
+            border-color: var(--brass);
+        }
+
+        .kg-unit {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+
+        .payment-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .payment-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .payment-buttons button {
+            min-width: 125px;
+        }
+
+
+        .payment-history-summary {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0 0 12px;
+        }
+
+        .payment-history-badge {
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--line);
+        }
+
+
+        .cart-total-block {
+            display: flex;
+            flex-direction: column;
+            gap: 5px
+        }
+
+        .payment-totals {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 11px;
+            color: rgba(239, 231, 210, .62);
+            font-weight: 700
+        }
+
+        .payment-totals span {
+            padding: 4px 7px;
+            border: 1px solid var(--line);
+            border-radius: 7px
+        }
+
+        .payment-totals b {
+            color: var(--ink-text)
+        }
+
+        .history-payment-summary {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0 0 12px
+        }
+
+        .history-payment-summary .payment-history-badge {
+            padding: 7px 10px;
+            border-radius: 8px
+        }
+
+
+        .product-edit-btn {
+            position: absolute;
+            top: 10px;
+            right: 44px;
+            border: 1px solid var(--line);
+            background: var(--paper);
+            color: var(--ink-text);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .product-edit-btn:hover {
+            border-color: var(--brass);
+            color: var(--brass);
+            transform: translateY(-1px);
+        }
+
+
+        .total-tools {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 5px
+        }
+
+        .total-tool-btn {
+            border: 1px solid var(--line);
+            background: var(--paper);
+            color: var(--ink-text);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .total-tool-btn.subtract:hover {
+            border-color: var(--brass);
+            color: var(--brass)
+        }
+
+        .total-tool-btn.reset:hover {
+            border-color: #b85b5b;
+            color: #b85b5b
+        }
+
+        .small-modal {
+            max-width: 430px
+        }
+
+        .adjust-preview {
+            margin: 8px 0 14px;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .adjust-preview b {
+            font-family: 'Space Mono', monospace
+        }
+
+
+        .card-price {
+            margin-top: 5px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--muted);
+        }
+
+        .today-summary {
+            margin: 8px 0;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .025);
+        }
+
+        .today-title {
+            font-size: 12px;
+            font-weight: 900;
+            margin-bottom: 7px;
+        }
+
+        .today-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+        }
+
+        .today-grid>div {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            padding: 7px 8px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+        }
+
+        .today-grid span {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .today-grid b {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+        }
+
+
+        .today-adjust {
+            display: flex;
+            gap: 7px;
+            margin-top: 8px;
+        }
+
+        .today-adjust-btn {
+            border: 1px solid var(--line);
+            background: var(--paper);
+            color: var(--ink-text);
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .today-adjust-btn:hover {
+            border-color: var(--brass);
+            color: var(--brass)
+        }
+
+        .today-adjust-btn.reset:hover {
+            border-color: #b85b5b;
+            color: #b85b5b
+        }
+
+        .today-after {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--line);
+            font-size: 11px;
+        }
+
+        .today-after b {
+            font-family: 'Space Mono', monospace
+        }
+
+
+        .money-action {
+            border: 1px solid var(--line);
+            background: var(--paper);
+            color: var(--ink-text);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        .money-action.subtract:hover {
+            border-color: var(--brass);
+            color: var(--brass)
+        }
+
+        .money-action.reset:hover {
+            border-color: #b85b5b;
+            color: #b85b5b
+        }
+
+        @media(max-width:700px) {
+            .money-action {
+                margin-left: 0;
+                margin-top: 8px
+            }
+        }
+
+        .today-summary .today-adjust {
+            display: none !important;
+        }
+
+        /* ---------- PAYMENT CART CONTROLS ---------- */
+        .cart-chip {
+            padding: 7px 9px 7px 12px;
+            gap: 10px;
+            min-width: 220px;
+            justify-content: space-between;
+        }
+
+        .cart-chip-name {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .cart-chip-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 150px;
+        }
+
+        .cart-chip-controls {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .cart-chip-controls button {
+            width: 28px;
+            height: 28px;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-chip-controls .cart-minus {
+            background: rgba(162,62,52,.16);
+            color: var(--minus);
+        }
+
+        .cart-chip-controls .cart-plus {
+            background: rgba(47,107,79,.16);
+            color: var(--plus);
+        }
+
+        .cart-chip-controls .cart-remove {
+            background: rgba(162,62,52,.10);
+            color: var(--minus);
+            font-size: 19px;
+            margin-left: 3px;
+        }
+
+        .cart-chip-qty {
+            min-width: 30px;
+            text-align: center;
+            font-family: 'Space Mono', monospace;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .product-remove-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 27px;
+            height: 27px;
+            border: 1px solid rgba(162,62,52,.35);
+            border-radius: 50%;
+            background: rgba(162,62,52,.08);
+            color: var(--minus);
+            font-size: 17px;
+            font-weight: 900;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .product-remove-btn:hover {
+            background: var(--minus);
+            color: #fff;
+        }
+
+        .cart-chip-controls button:active,
+        .product-remove-btn:active {
+            transform: scale(.92);
+        }
+
+        @media(max-width:700px) {
+            body {
+                padding-bottom: 210px;
+                overflow-x: hidden;
+            }
+
+            header.top {
+                padding: 14px 12px 24px;
+            }
+
+            .brandrow {
+                gap: 8px;
+            }
+
+            .top-stats {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 7px;
+                margin-bottom: 12px;
+            }
+
+            .top-stat {
+                min-width: 0;
+                padding: 8px 10px;
+                border-radius: 10px;
+            }
+
+            .top-stat-total {
+                grid-column: 1 / -1;
+                min-width: 0;
+            }
+
+            .top-stat b {
+                font-size: 13px;
+            }
+
+            .brandrow > div:last-child {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .hist-btn {
+                padding: 7px 10px;
+                font-size: 11px;
+            }
+
+            .controls {
+                margin: 0 auto 8px;
+                padding: 8px 10px 9px;
+                gap: 7px;
+                top: 0;
+            }
+
+            .search-wrap {
+                flex-basis: 100%;
+                min-width: 0;
+            }
+
+            .add-btn,
+            .money-action {
+                flex: 1 1 calc(50% - 4px);
+                justify-content: center;
+                min-height: 42px;
+                padding: 10px 8px;
+                font-size: 12px;
+                margin-left: 0;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                padding: 5px 10px 15px;
+                gap: 10px;
+            }
+
+            .card {
+                padding: 14px;
+            }
+
+            .product-remove-btn {
+                top: 9px;
+                right: 9px;
+            }
+
+            .product-edit-btn {
+                right: 45px;
+                max-width: calc(100% - 90px);
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .cartbar-inner {
+                border-radius: 16px 16px 0 0;
+                padding: 10px 10px 12px;
+            }
+
+            .cart-items {
+                gap: 6px;
+                padding-bottom: 8px;
+                margin-bottom: 8px;
+                max-height: 150px;
+                overflow-x: hidden;
+                overflow-y: auto;
+                flex-direction: column;
+            }
+
+            .cart-chip {
+                width: 100%;
+                min-width: 0;
+                border-radius: 11px;
+                padding: 7px 8px 7px 10px;
+            }
+
+            .cart-chip-title {
+                max-width: 125px;
+            }
+
+            .cart-foot {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .cart-total-block {
+                width: 100%;
+            }
+
+            .today-summary {
+                display: none;
+            }
+
+            .payment-totals {
+                gap: 5px;
+            }
+
+            .payment-totals span {
+                flex: 1;
+                min-width: 0;
+                text-align: center;
+                padding: 5px 4px;
+                font-size: 10px;
+            }
+
+            .cart-actions {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+
+            .cart-actions > .btn-cancel,
+            .cart-actions > .btn-debt {
+                width: 100%;
+                min-width: 0;
+                padding: 10px 7px;
+                font-size: 11px;
+            }
+
+            .payment-group {
+                grid-column: 1 / -1;
+                width: 100%;
+                align-items: stretch;
+            }
+
+            .payment-label {
+                text-align: center;
+                margin-bottom: 1px;
+            }
+
+            .payment-buttons {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+
+            .payment-buttons button {
+                width: 100%;
+                min-width: 0;
+                padding: 11px 6px;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+
+            .modal {
+                width: 100%;
+                max-width: 100%;
+                max-height: 92vh;
+                padding: 18px 14px 20px;
+            }
+
+            .modal-actions {
+                position: sticky;
+                bottom: 0;
+                background: var(--paper);
+                padding-top: 8px;
+            }
+
+            .stepper button {
+                width: 40px;
+                height: 40px;
+            }
+
+            .stepper .qty {
+                min-width: 48px;
+                height: 40px;
+                line-height: 40px;
+            }
+
+            .kg-qty-input {
+                height: 40px;
+                width: 92px;
+                font-size: 14px;
+            }
+        }
+
+        @media(max-width:380px) {
+            .add-btn,
+            .money-action {
+                font-size: 11px;
+            }
+
+            .cart-chip-controls button {
+                width: 27px;
+                height: 27px;
+            }
+
+            .payment-buttons button {
+                font-size: 11px;
+            }
+        }
+
+    
+        @media (max-width: 700px) {
+            .cartbar-inner { padding: 14px 10px 12px; }
+            .cartbar-close { top: 7px; right: 8px; width: 32px; height: 32px; }
+            .cart-items { padding-right: 42px; }
+            .cartbar-toggle { bottom: 8px; }
+        }
+</style>
+</head>
+
+<body>
+
+    <header class="top">
+        <div class="brandrow">
+            <div class="brand"><span class="dot"></span>Chorva Yemi Kassa</div>
+            <div style="display:flex;gap:8px;">
+                <button class="hist-btn" id="debtorsBtn">Qarzdorlar</button>
+                <button class="hist-btn" id="historyBtn">Tarix</button>
+            </div>
+        </div>
+        <div class="top-stats" aria-label="Umumiy ma'lumot">
+            <div class="top-stat">
+                <span class="top-stat-label">🌾 Jami yem turi</span>
+                <b id="topProductCount">0 ta</b>
+            </div>
+            <div class="top-stat top-stat-total">
+                <span class="top-stat-label">💰 Yemlarning umumiy qiymati</span>
+                <b><span id="topInventoryValue">0</span> so'm</b>
+            </div>
+        </div>
+        <div class="ledger">
+            <div class="label">Bugungi hisob</div>
+            <div class="amount"><span class="sum" id="todayTotal">0</span><span class="cur">so'm</span></div>
+            <div class="sub" id="todayDate"></div>
+        </div>
+        <div class="tear"></div>
+    </header>
+
+    <div class="controls">
+        <div class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="searchInput" placeholder="Yem nomi yoki narxini qidirish...">
+        </div>
+        <button class="add-btn" id="addProductBtn"><span class="plus-ico">+</span> Mahsulot</button>
+        <button class="add-btn cash" id="addCashBtn"><span class="plus-ico">+</span> Naqd pul</button>
+        <button class="money-action subtract" id="todaySubtractBtn2" type="button">− Pul ayirish</button>
+        <button class="money-action reset" id="todayResetBtn2" type="button">↺ Reset</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <div class="cartbar" id="cartBar">
+        <div class="tear-top"></div>
+        <div class="cartbar-inner">
+            <button class="cartbar-close" id="closeCartBar" type="button" aria-label="To'lov oynasini yopish" title="Yopish">✕</button>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-foot">
+                <div class="cart-total-block">
+                    <div class="cart-total"><span class="lbl">Jami</span><span id="cartTotal">0</span> so'm</div>
+                    <div class="total-tools">
+                        <button class="total-tool-btn subtract" id="subtractTotalBtn">− Pul ayirish</button>
+                        <button class="total-tool-btn reset" id="resetTotalBtn">↺ Reset</button>
+                    </div>
+                    <div class="today-summary">
+                        <div class="today-title">📊 Bugungi topilgan pul</div>
+                        <div class="today-grid">
+                            <div><span>💵 Naqd</span><b id="todayCash">0 so'm</b></div>
+                            <div><span>💳 Karta</span><b id="todayCard">0 so'm</b></div>
+                            <div><span>🧾 Jami</span><b id="todaySummaryTotal">0 so'm</b></div>
+                        </div>
+                        <div class="today-adjust">
+                            <button class="today-adjust-btn" id="todaySubtractBtn">− Pul ayirish</button>
+                            <button class="today-adjust-btn reset" id="todayResetBtn">↺ Reset</button>
+                        </div>
+                        <div class="today-after">
+                            <span>Qolgan topilgan pul</span>
+                            <b id="todayNet">0 so'm</b>
+                        </div>
+                    </div>
+                    <div class="payment-totals">
+                        <span>💵 Naqd: <b id="cashTotal">0</b></span>
+                        <span>💳 Karta: <b id="cardTotal">0</b></span>
+                        <span>Jami hisob: <b id="allPaymentTotal">0</b></span>
+                    </div>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-cancel" id="cancelCartBtn">Bekor qilish</button>
+                    <button class="btn-debt" id="debtBtn">Qarzga</button>
+                    <div class="payment-group">
+                        <div class="payment-label">To'lov turi</div>
+                        <div class="payment-buttons">
+                            <button class="btn-pay" id="cashPayBtn">💵 Naqd to'lov</button>
+                            <button class="btn-card" id="cardPayBtn">💳 Karta to'lov</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="cartbar-toggle" id="openCartBar" type="button" aria-label="To'lov oynasini ochish" title="To'lov oynasini ochish">⌃</button>
+
+
+    <div class="overlay" id="todayAdjustOverlay">
+        <div class="modal small-modal">
+            <h2><span>Bugungi puldan ayirish</span><button id="closeTodayAdjust">✕</button></h2>
+            <div class="field">
+                <label>Qancha pul ayiriladi?</label>
+                <input type="number" id="todayAdjustAmount" min="0" step="1" placeholder="Masalan: 30000">
+            </div>
+            <div class="field">
+                <label>Izoh (ixtiyoriy)</label>
+                <input type="text" id="todayAdjustNote" placeholder="Masalan: xarajat">
+            </div>
+            <div class="adjust-preview">
+                Bugungi jami: <b id="todayAdjustCurrent">0</b> so'm
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancelTodayAdjust">Bekor qilish</button>
+                <button class="btn-pay" id="saveTodayAdjust">− Ayirish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOTAL ADJUSTMENT MODAL -->
+    <div class="overlay" id="adjustOverlay">
+        <div class="modal small-modal">
+            <h2><span>Jami hisobdan pul ayirish</span><button id="closeAdjustModal">✕</button></h2>
+            <div class="field">
+                <label>Qancha pul ayiriladi?</label>
+                <input type="number" id="adjustAmount" min="0" step="1" placeholder="Masalan: 5000">
+            </div>
+            <div class="field">
+                <label>Izoh (ixtiyoriy)</label>
+                <input type="text" id="adjustNote" placeholder="Masalan: chegirma">
+            </div>
+            <div class="adjust-preview">Hozirgi jami: <b id="adjustCurrentTotal">0</b> so'm</div>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancelAdjustBtn">Bekor qilish</button>
+                <button class="btn-pay" id="saveAdjustBtn">− Ayirish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD/EDIT PRODUCT MODAL -->
+    <div class="overlay" id="productOverlay">
+        <div class="modal">
+            <h2><span id="productModalTitle">Yem qo'shish</span><button id="closeProductModal">✕</button></h2>
+            <div class="field">
+                <label>Yem nomi</label>
+                <input type="text" id="pName" placeholder="Masalan: Non">
+            </div>
+            <div class="field">
+                <label>O'lchov birligi</label>
+                <div class="unit-switch">
+                    <button type="button" class="active" id="unitDona" data-unit="dona">Dona</button>
+                    <button type="button" id="unitKg" data-unit="kg">Kg</button>
+                </div>
+            </div>
+            <div class="field">
+                <label>Narxi (so'm)</label>
+                <input type="number" id="pPrice" placeholder="0" min="0">
+            </div>
+            <div class="field">
+                <label id="stockLabel">Qoldig'i (dona)</label>
+                <input type="number" id="pStock" placeholder="0" min="0" step="any">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-danger" id="deleteProductBtn" style="display:none;">O'chirish</button>
+                <button class="btn-primary" id="saveProductBtn">Saqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEBT SALE MODAL -->
+    <div class="overlay" id="debtOverlay">
+        <div class="modal">
+            <h2><span>Qarzga berish</span><button id="closeDebtModal">✕</button></h2>
+            <div class="field">
+                <label>Mijoz ismi</label>
+                <input type="text" id="dName" placeholder="Masalan: Aziz aka">
+            </div>
+            <div class="field">
+                <label>Izoh (ixtiyoriy)</label>
+                <input type="text" id="dNote" placeholder="Telefon raqami yoki eslatma">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" id="saveDebtBtn" style="background:var(--brass);">Qarzga berish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEBTORS MODAL -->
+    <div class="overlay" id="debtorsOverlay">
+        <div class="modal">
+            <h2>Qarzdorlar<button id="closeDebtorsModal">✕</button></h2>
+            <div id="debtorsList"></div>
+        </div>
+    </div>
+
+    <!-- ADD CASH MODAL -->
+    <div class="overlay" id="cashOverlay">
+        <div class="modal">
+            <h2><span>Naqd pul qo'shish</span><button id="closeCashModal">✕</button></h2>
+            <div class="field">
+                <label>Summa (so'm)</label>
+                <input type="number" id="cAmount" placeholder="0" min="0">
+            </div>
+            <div class="field">
+                <label>Izoh (ixtiyoriy)</label>
+                <input type="text" id="cNote" placeholder="Masalan: qarz qaytdi, boshqa daromad...">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" id="saveCashBtn">Qo'shish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HISTORY MODAL -->
+    <div class="overlay" id="historyOverlay">
+        <div class="modal">
+            <h2>Hisob tarixi<button id="closeHistoryModal">✕</button></h2>
+            <div class="tabs">
+                <button class="active" id="tabDays" data-tab="days">Kunlar</button>
+                <button id="tabSold" data-tab="sold">Sotilgan mahsulotlar</button>
+            </div>
+            <div id="historyList"></div>
+        </div>
+    </div>
+
+        <script>
+        /* ============ YEMXONA LOCAL API ============ */
+        /*
+         * Hozircha API server ulanmagan.
+         * Barcha ma'lumotlar shu brauzerning localStorage'ida saqlanadi.
+         * Keyin aynan shu API layer Supabase 3 bilan almashtiriladi.
+         */
+        const mockApi = (() => {
+            const PRODUCTS_KEY = 'yemxona_products_v1';
+            const SALES_KEY = 'yemxona_sales_v1';
+            const CART_KEY = 'yemxona_cart_v1';
+
+            const read = (key, fallback) => {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            };
+
+            const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+            function nextId(list) {
+                return list.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1;
+            }
+
+            function normalizeProduct(p) {
+                return {
+                    id: String(p.id),
+                    name: String(p.name || ''),
+                    unit: p.unit || 'kg',
+                    price: Number(p.price || 0),
+                    stock: Number(p.stock || 0),
+                    createdAt: p.created_at || p.createdAt || new Date().toISOString()
+                };
+            }
+
+            function normalizeSale(sale) {
+                return {
+                    id: String(sale.id),
+                    date: sale.date || '',
+                    time: sale.time || '',
+                    items: Array.isArray(sale.items) ? sale.items : [],
+                    total: Number(sale.total || 0),
+                    paymentMethod: sale.paymentMethod || sale.payment_type || 'cash',
+                    isDebt: !!sale.isDebt,
+                    paid: sale.paid !== false,
+                    customerName: sale.customerName || '',
+                    note: sale.note || '',
+                    manual: !!sale.manual,
+                    paidDate: sale.paidDate || '',
+                    paidTime: sale.paidTime || ''
+                };
+            }
+
+            async function getProducts() {
+                return read(PRODUCTS_KEY, []).map(normalizeProduct);
+            }
+
+            async function addProduct(product) {
+                const list = read(PRODUCTS_KEY, []);
+                const p = {
+                    id: nextId(list),
+                    name: product.name,
+                    price: Number(product.price || 0),
+                    unit: product.unit || 'kg',
+                    stock: Number(product.stock || 0),
+                    createdAt: new Date().toISOString()
+                };
+                list.push(p);
+                write(PRODUCTS_KEY, list);
+                return normalizeProduct(p);
+            }
+
+            async function updateProduct(id, patch) {
+                const list = read(PRODUCTS_KEY, []);
+                const index = list.findIndex(p => String(p.id) === String(id));
+                if (index < 0) throw new Error('Yem topilmadi');
+                list[index] = {
+                    ...list[index],
+                    ...(patch.name !== undefined ? {name: patch.name} : {}),
+                    ...(patch.price !== undefined ? {price: Number(patch.price)} : {}),
+                    ...(patch.unit !== undefined ? {unit: patch.unit} : {}),
+                    ...(patch.stock !== undefined ? {stock: Number(patch.stock)} : {})
+                };
+                write(PRODUCTS_KEY, list);
+                return normalizeProduct(list[index]);
+            }
+
+            async function deleteProduct(id) {
+                const list = read(PRODUCTS_KEY, []).filter(p => String(p.id) !== String(id));
+                write(PRODUCTS_KEY, list);
+                const cart = read(CART_KEY, {});
+                delete cart[String(id)];
+                write(CART_KEY, cart);
+                return true;
+            }
+
+            async function getSales() {
+                return read(SALES_KEY, []).map(normalizeSale)
+                    .sort((a, b) => Number(b.id) - Number(a.id));
+            }
+
+            async function addSale(sale) {
+                const list = read(SALES_KEY, []);
+                const s = {
+                    id: nextId(list),
+                    date: sale.date || '',
+                    time: sale.time || '',
+                    items: sale.items || [],
+                    total: Number(sale.total || 0),
+                    paymentMethod: sale.paymentMethod || 'cash',
+                    isDebt: !!sale.isDebt,
+                    paid: sale.paid !== false,
+                    customerName: sale.customerName || '',
+                    note: sale.note || '',
+                    manual: !!sale.manual,
+                    paidDate: sale.paidDate || '',
+                    paidTime: sale.paidTime || ''
+                };
+                list.push(s);
+                write(SALES_KEY, list);
+                return normalizeSale(s);
+            }
+
+            async function updateSale(id, patch) {
+                const list = read(SALES_KEY, []);
+                const index = list.findIndex(s => String(s.id) === String(id));
+                if (index < 0) throw new Error('Sotuv topilmadi');
+                list[index] = {
+                    ...list[index],
+                    ...(patch.paid !== undefined ? {paid: !!patch.paid} : {}),
+                    ...(patch.paidDate !== undefined ? {paidDate: patch.paidDate || ''} : {}),
+                    ...(patch.paidTime !== undefined ? {paidTime: patch.paidTime || ''} : {}),
+                    ...(patch.paymentMethod !== undefined ? {paymentMethod: patch.paymentMethod} : {})
+                };
+                write(SALES_KEY, list);
+                return normalizeSale(list[index]);
+            }
+
+            return {
+                getProducts,
+                addProduct,
+                updateProduct,
+                deleteProduct,
+                getSales,
+                addSale,
+                updateSale,
+                getCart: async () => read(CART_KEY, {}),
+                saveCart: async cart => {
+                    write(CART_KEY, cart);
+                    return cart;
+                }
+            };
+        })();
+
+        /* ============ APP STATE ============ */
+        let products = [];
+        let sales = [];
+        let cart = {};
+        let cartAdjustment = 0;
+        let todayMoneyAdjustment = Number(localStorage.getItem('todayMoneyAdjustment_' + todayStr()) || 0);
+        let editingProductId = null;
+        let searchTerm = '';
+
+        /* ============ HELPERS ============ */
+        function formatSum(n) {
+            n = Math.round(Number(n) || 0);
+            return n.toLocaleString('ru-RU').replace(/,/g, ' ');
+        }
+        function todayStr() {
+            const d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        function formatDateReadable(dstr) {
+            const [y, m, d] = dstr.split('-');
+            const months = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
+            return `${parseInt(d)}-${months[parseInt(m) - 1]} ${y}`;
+        }
+        function step(unit) { return unit === 'kg' ? 0.1 : 1; }
+        function fmtQty(qty, unit) {
+            if (unit === 'kg') {
+                const grams = Math.round(qty * 1000);
+                return grams % 1000 === 0 ? String(grams / 1000) : (grams / 1000).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+            }
+            return qty.toString();
+        }
+        function fmtGrams(qty) {
+            return String(Math.round(qty * 1000));
+        }
+
+        /* ============ RENDER: PRODUCT GRID ============ */
+        function renderGrid() {
+            const grid = document.getElementById('productGrid');
+            const term = searchTerm.trim().toLowerCase();
+            const filtered = products.filter(p => {
+                const name = String(p.name || '').toLowerCase();
+                const price = String(Number(p.price || 0)).toLowerCase();
+                const formattedPrice = formatSum(Number(p.price || 0)).toLowerCase();
+                return name.includes(term) || price.includes(term) || formattedPrice.includes(term);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><b>Yem topilmadi</b>${products.length === 0 ? "Yuqoridagi tugma orqali birinchi mahsulotni qo'shing" : "Qidiruvga mos mahsulot yo'q"}</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const qty = cart[p.id] || 0;
+                const subtotal = qty * p.price;
+                return `
+    <div class="card ${qty > 0 ? 'has-qty' : ''}" data-id="${p.id}">
+      <button class="edit-ico" data-edit="${p.id}" title="Tahrirlash">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+      <button class="product-edit-btn" data-edit="${p.id}" type="button">
+        ✏️ O'zgartirish
+      </button>
+      <button class="product-remove-btn" data-remove-product="${p.id}" type="button" title="Mahsulotni o'chirish">×</button>
+      <div class="card-top">
+        <div class="card-name">${escapeHtml(p.name)}</div>
+      </div>
+      <span class="unit-badge">${p.unit === 'kg' ? 'KG' : 'DONA'}</span>
+      <div class="card-price" style="margin-top:10px;">${formatSum(p.price)} <span>so'm / ${p.unit === 'kg' ? 'kg' : 'dona'}</span></div>
+      <div class="card-stock">Qoldig'i: <b>${fmtQty(p.stock, p.unit)} ${p.unit === 'kg' ? 'kg' : 'dona'}</b></div>
+      <div class="qty-row">
+        ${p.unit === 'kg'
+                        ? `<div class="kg-qty-wrap">
+               <input class="kg-qty-input" data-kgqty="${p.id}" type="number" min="0" max="${p.stock * 1000}" step="1" value="${qty > 0 ? fmtGrams(qty) : ''}" placeholder="gramm" title="Grammini o'zingiz kiriting">
+               <span class="kg-unit">gr</span>
+             </div>`
+                        : `<div class="stepper">
+               <button class="minus" data-minus="${p.id}">−</button>
+               <span class="qty" data-qtyfield="${p.id}" title="Aniq miqdor kiritish">${fmtQty(qty, p.unit)}</span>
+               <button class="plus" data-plus="${p.id}">+</button>
+             </div>`
+                    }
+        ${qty > 0 ? `<div class="card-price">${formatSum(p.price)} so'm/${p.unit}</div>
+             <div class="card-subtotal">${formatSum(subtotal)} so'm</div>` : ''}
+      </div>
+    </div>`;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            const d = document.createElement('div');
+            d.textContent = str;
+            return d.innerHTML;
+        }
+
+        /* ============ TOP SUMMARY ============ */
+        function renderTopStats() {
+            const productCountEl = document.getElementById('topProductCount');
+            const inventoryValueEl = document.getElementById('topInventoryValue');
+
+            // Jami yem turi = nechta alohida ID (mahsulot turi/card) mavjudligi.
+            // Qoldiqdagi dona soni yoki kg miqdori bu hisobga ta'sir qilmaydi.
+            const uniqueProductIds = new Set(
+                products.map(p => String(p.id)).filter(Boolean)
+            );
+            const productCardCount = uniqueProductIds.size;
+
+            // Umumiy qiymat = barcha mahsulotlarning narxi × qoldig'i.
+            const inventoryValue = products.reduce((sum, p) => {
+                return sum + ((Number(p.price) || 0) * (Number(p.stock) || 0));
+            }, 0);
+
+            if (productCountEl) {
+                productCountEl.textContent = `${productCardCount} ta`;
+            }
+            if (inventoryValueEl) inventoryValueEl.textContent = formatSum(inventoryValue);
+        }
+
+        /* ============ RENDER: CART BAR ============ */
+        function renderCartBar() {
+            const bar = document.getElementById('cartBar');
+            const entries = Object.entries(cart).filter(([id, q]) => q > 0);
+
+            const toggle = document.getElementById('openCartBar');
+
+            if (entries.length === 0) {
+                bar.classList.remove('show', 'is-closed');
+                if (toggle) toggle.classList.remove('show');
+                const today = todayStr();
+                const paidToday = sales.filter(s => !s.isDebt && s.paid !== false && s.date === today);
+                const cash = paidToday.filter(s => (s.paymentMethod || 'cash') === 'cash').reduce((sum, s) => sum + Number(s.total || 0), 0);
+                const card = paidToday.filter(s => s.paymentMethod === 'card').reduce((sum, s) => sum + Number(s.total || 0), 0);
+                document.getElementById('cashTotal').textContent = formatSum(cash);
+                document.getElementById('cardTotal').textContent = formatSum(card);
+                document.getElementById('allPaymentTotal').textContent = formatSum(cash + card);
+                renderTopStats();
+                return;
+            }
+            bar.classList.add('show');
+            bar.classList.toggle('is-closed', cartBarClosed);
+            if (toggle) toggle.classList.toggle('show', cartBarClosed);
+
+            const itemsHtml = entries.map(([id, qty]) => {
+                const p = products.find(pp => String(pp.id) === String(id));
+                if (!p) return '';
+                const unitText = p.unit === 'kg' ? 'kg' : 'dona';
+                return `
+                    <div class="cart-chip" data-cart-id="${id}">
+                        <div class="cart-chip-name">
+                            <span class="cart-chip-title">${escapeHtml(p.name)}</span>
+                            <span class="q">×${fmtQty(qty, p.unit)} ${unitText}</span>
+                        </div>
+                        <div class="cart-chip-controls">
+                            <button type="button" class="cart-minus" data-cart-minus="${id}" aria-label="${escapeHtml(p.name)} kamaytirish">−</button>
+                            <span class="cart-chip-qty">${fmtQty(qty, p.unit)}</span>
+                            <button type="button" class="cart-plus" data-cart-plus="${id}" aria-label="${escapeHtml(p.name)} qo'shish">+</button>
+                            <button type="button" class="cart-remove" data-cart-remove="${id}" aria-label="${escapeHtml(p.name)} ni olib tashlash">×</button>
+                        </div>
+                    </div>`;
+            }).join('');
+            document.getElementById('cartItems').innerHTML = itemsHtml;
+
+            const grossTotal = entries.reduce((sum, [id, qty]) => {
+                const p = products.find(pp => String(pp.id) === String(id));
+                return sum + (p ? p.price * qty : 0);
+            }, 0);
+            cartAdjustment = Math.min(Math.max(0, Number(cartAdjustment) || 0), grossTotal);
+            const total = Math.max(0, grossTotal - cartAdjustment);
+            document.getElementById('cartTotal').textContent = formatSum(total);
+            renderTopStats();
+
+            const today = todayStr();
+            const paidToday = sales.filter(s => !s.isDebt && s.paid !== false && s.date === today);
+            const cash = paidToday.filter(s => (s.paymentMethod || 'cash') === 'cash').reduce((sum, s) => sum + Number(s.total || 0), 0);
+            const card = paidToday.filter(s => s.paymentMethod === 'card').reduce((sum, s) => sum + Number(s.total || 0), 0);
+            document.getElementById('cashTotal').textContent = formatSum(cash);
+            document.getElementById('cardTotal').textContent = formatSum(card);
+            document.getElementById('allPaymentTotal').textContent = formatSum(cash + card);
+        }
+
+        /* ============ RENDER: TODAY TOTAL ============ */
+        function renderTodayTotal() {
+            const today = todayStr();
+            const total = sales
+                .filter(s => (!s.isDebt && s.date === today) || (s.isDebt && s.paid && s.paidDate === today))
+                .reduce((sum, s) => sum + (Number(s.total) || 0), 0);
+
+            // IMPORTANT: today's reset/adjustment is persisted in localStorage.
+            // Without this subtraction, loadAll()/refresh would restore the old total.
+            const removed = Number(localStorage.getItem('todayMoneyAdjustment_' + today) || 0);
+            const visibleTotal = Math.max(0, total - removed);
+
+            const el = document.getElementById('todayTotal');
+            if (el) {
+                el.textContent = formatSum(visibleTotal);
+                el.classList.remove('pulse');
+                void el.offsetWidth;
+                el.classList.add('pulse');
+            }
+
+            const dateEl = document.getElementById('todayDate');
+            if (dateEl) dateEl.textContent = formatDateReadable(today);
+
+            const debtCount = sales.filter(s => s.isDebt && !s.paid).length;
+            const debtBtn = document.getElementById('debtorsBtn');
+            if (debtBtn) debtBtn.textContent = debtCount > 0 ? `Qarzdorlar (${debtCount})` : 'Qarzdorlar';
+
+            // Keep the detailed today's summary in sync too.
+            if (typeof renderTodaySummary === 'function') renderTodaySummary();
+        }
+
+        /* ============ CART LOGIC ============ */
+        async function changeQty(productId, delta) {
+            const p = products.find(pp => pp.id === productId);
+            if (!p) return;
+            const cur = cart[productId] || 0;
+            let next = Math.round((cur + delta) * 100) / 100;
+            if (next < 0) next = 0;
+            if (next > p.stock) next = p.stock;
+            if (next === 0) delete cart[productId]; else cart[productId] = next;
+            await mockApi.saveCart(cart);
+            renderGrid();
+            renderCartBar();
+            renderTodaySummary();
+        }
+
+        async function setKgQtyFromGrams(productId, gramsValue) {
+            const p = products.find(pp => pp.id === productId);
+            if (!p || p.unit !== 'kg') return;
+
+            let grams = parseFloat(String(gramsValue).replace(',', '.'));
+            if (!Number.isFinite(grams) || grams < 0) grams = 0;
+
+            const maxGrams = p.stock * 1000;
+            if (grams > maxGrams) grams = maxGrams;
+
+            const kg = Math.round((grams / 1000) * 1000) / 1000;
+
+            if (kg === 0) delete cart[productId];
+            else cart[productId] = kg;
+
+            await mockApi.saveCart(cart);
+            renderGrid();
+            renderCartBar();
+        }
+
+        async function setExactQty(productId) {
+            const p = products.find(pp => pp.id === productId);
+            if (!p) return;
+            const cur = cart[productId] || 0;
+            const input = prompt(`"${p.name}" uchun miqdor kiriting (${p.unit === 'kg' ? 'kg' : 'dona'}):`, cur);
+            if (input === null) return;
+            let val = parseFloat(input.replace(',', '.'));
+            if (isNaN(val) || val < 0) val = 0;
+            if (val > p.stock) val = p.stock;
+            if (val === 0) delete cart[productId]; else cart[productId] = Math.round(val * 100) / 100;
+            await mockApi.saveCart(cart);
+            renderGrid();
+            renderCartBar();
+        }
+
+        async function cancelCart() {
+            cart = {};
+            cartAdjustment = 0;
+            await mockApi.saveCart(cart);
+            renderGrid();
+            renderCartBar();
+        }
+
+        async function collectCartItems() {
+            const entries = Object.entries(cart).filter(([id, q]) => q > 0);
+            const items = [];
+            let grossTotal = 0;
+            for (const [id, qty] of entries) {
+                const p = products.find(pp => String(pp.id) === String(id));
+                if (!p) continue;
+                const subtotal = qty * p.price;
+                grossTotal += subtotal;
+                items.push({ productId: p.id, name: p.name, unit: p.unit, price: p.price, qty, subtotal });
+            }
+            const discount = Math.min(Math.max(0, Number(cartAdjustment) || 0), grossTotal);
+            const total = Math.max(0, grossTotal - discount);
+            return { items, total, grossTotal, discount };
+        }
+
+        async function finalizeSale({ isDebt = false, customerName = '', note = '', paymentMethod = 'cash' } = {}) {
+            const { items, total, discount } = await collectCartItems();
+            if (items.length === 0) return;
+
+            // stock always decreases immediately since goods leave the shop
+            for (const it of items) {
+                const p = products.find(pp => pp.id === it.productId);
+                if (p) await mockApi.updateProduct(p.id, { stock: Math.max(0, Math.round((p.stock - it.qty) * 100) / 100) });
+            }
+
+            const now = new Date();
+            const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+            const date = todayStr();
+
+            if (isDebt) {
+                await mockApi.addSale({ date, time, items, total, isDebt: true, paid: false, customerName, note });
+            } else {
+                await mockApi.addSale({ date, time, items, total, isDebt: false, paid: true, paymentMethod, discount: Number(discount || 0) });
+            }
+
+            cart = {};
+            cartAdjustment = 0;
+            await mockApi.saveCart(cart);
+            await loadAll();
+        }
+
+        async function payCart(paymentMethod = 'cash') {
+            await finalizeSale({ isDebt: false, paymentMethod });
+        }
+
+
+
+        function getTodayGrossTotal() {
+            const today = todayStr();
+            return sales.reduce((sum, s) => {
+                if (s.isDebt && !s.paid) return sum;
+                const date = s.isDebt && s.paidDate ? s.paidDate : s.date;
+                if (date !== today) return sum;
+                return sum + (Number(s.total) || 0);
+            }, 0);
+        }
+
+        function openTodayAdjustModal() {
+            const total = getTodayGrossTotal();
+            if (total <= 0) {
+                alert("Bugun hali topilgan pul yo'q.");
+                return;
+            }
+            document.getElementById('todayAdjustAmount').value = '';
+            document.getElementById('todayAdjustNote').value = '';
+            document.getElementById('todayAdjustCurrent').textContent = formatSum(
+                Math.max(0, total - todayMoneyAdjustment)
+            );
+            document.getElementById('todayAdjustOverlay').classList.add('show');
+        }
+
+        function closeTodayAdjustModal() {
+            document.getElementById('todayAdjustOverlay').classList.remove('show');
+        }
+
+        function saveTodayAdjustment() {
+            const total = getTodayGrossTotal();
+            let amount = Number(document.getElementById('todayAdjustAmount').value);
+
+            if (!Number.isFinite(amount) || amount < 0) {
+                alert("Summani to'g'ri kiriting.");
+                return;
+            }
+
+            const today = todayStr();
+            const key = 'todayMoneyAdjustment_' + today;
+            const removed = Number(localStorage.getItem(key) || 0);
+            const currentNet = Math.max(0, total - removed);
+            amount = Math.min(amount, currentNet);
+
+            // Ayirilgan pulni bugungi umumiy reset bazasiga qo'shamiz.
+            const newRemoved = Math.min(total, removed + amount);
+            localStorage.setItem(key, String(newRemoved));
+            todayMoneyAdjustment = newRemoved;
+
+            closeTodayAdjustModal();
+            renderTodaySummary();
+            renderTodayTotal();
+            renderCartBar();
+        }
+
+        function resetTodayMoney() {
+            const today = todayStr();
+            const key = 'todayMoneyAdjustment_' + today;
+            const total = getTodayGrossTotal();
+
+            if (!confirm("Bugungi topilgan pulni 0 qilishni xohlaysizmi?")) return;
+
+            // Bugungi barcha tushumni 0 ko'rsatish uchun bazani saqlaymiz.
+            localStorage.setItem(key, String(total));
+            todayMoneyAdjustment = total;
+
+            // Eski cash/card reset bazalarini ham aynan shu resetga moslaymiz.
+            let cash = 0, card = 0;
+            sales.forEach(s => {
+                if (s.isDebt && !s.paid) return;
+                const date = s.isDebt && s.paidDate ? s.paidDate : s.date;
+                if (date !== today) return;
+                const amount = Number(s.total) || 0;
+                if ((s.paymentMethod || 'cash') === 'card') card += amount;
+                else cash += amount;
+            });
+            localStorage.setItem('todayCashAdjustment_' + today, String(cash));
+            localStorage.setItem('todayCardAdjustment_' + today, String(card));
+
+            renderTodaySummary();
+            renderTodayTotal();
+            renderCartBar();
+        }
+
+        function getCurrentCartGrossTotal() {
+            return Object.entries(cart).filter(([id, q]) => q > 0).reduce((sum, [id, qty]) => {
+                const p = products.find(pp => String(pp.id) === String(id));
+                return sum + (p ? Number(p.price) * Number(qty) : 0);
+            }, 0);
+        }
+
+        function openAdjustModal() {
+            const gross = getCurrentCartGrossTotal();
+            if (gross <= 0) {
+                alert("Avval savatga tovar qo'shing.");
+                return;
+            }
+            document.getElementById('adjustAmount').value = '';
+            document.getElementById('adjustNote').value = '';
+            document.getElementById('adjustCurrentTotal').textContent = formatSum(Math.max(0, gross - cartAdjustment));
+            document.getElementById('adjustOverlay').classList.add('show');
+        }
+
+        function closeAdjustModal() {
+            document.getElementById('adjustOverlay').classList.remove('show');
+        }
+
+        function saveAdjustment() {
+            const gross = getCurrentCartGrossTotal();
+            let amount = Number(document.getElementById('adjustAmount').value);
+            if (!Number.isFinite(amount) || amount < 0) {
+                alert("Ayiriladigan summani to'g'ri kiriting.");
+                return;
+            }
+            if (amount > gross) {
+                amount = gross;
+                alert("Ayirish summasi jami hisobdan katta bo'lgani uchun jami 0 so'm qilindi.");
+            }
+            cartAdjustment = Math.round(amount * 100) / 100;
+            closeAdjustModal();
+            renderCartBar();
+        }
+
+        async function resetCurrentTotal() {
+            const gross = getCurrentCartGrossTotal();
+            if (gross <= 0) {
+                cartAdjustment = 0;
+                renderCartBar();
+                return;
+            }
+            if (confirm("Jami hisobni reset qilib, savatdagi tovarlarni ham bekor qilasizmi?")) {
+                cart = {};
+                cartAdjustment = 0;
+                await mockApi.saveCart(cart);
+                renderGrid();
+                renderCartBar();
+            }
+        }
+
+        /* ============ PRODUCT MODAL ============ */
+        function openProductModal(product) {
+            editingProductId = product ? product.id : null;
+            document.getElementById('productModalTitle').textContent = product ? "Yemni tahrirlash" : "Yem qo'shish";
+            document.getElementById('pName').value = product ? product.name : '';
+            document.getElementById('pPrice').value = product ? product.price : '';
+            document.getElementById('pStock').value = product ? product.stock : '';
+            setUnitSwitch(product ? product.unit : 'dona');
+            document.getElementById('deleteProductBtn').style.display = product ? 'block' : 'none';
+            document.getElementById('productOverlay').classList.add('show');
+        }
+        function closeProductModal() {
+            document.getElementById('productOverlay').classList.remove('show');
+            editingProductId = null;
+        }
+        function setUnitSwitch(unit) {
+            document.getElementById('unitDona').classList.toggle('active', unit === 'dona');
+            document.getElementById('unitKg').classList.toggle('active', unit === 'kg');
+            document.getElementById('stockLabel').textContent = `Qoldig'i (${unit === 'kg' ? 'kg' : 'dona'})`;
+        }
+        function getSelectedUnit() {
+            return document.getElementById('unitKg').classList.contains('active') ? 'kg' : 'dona';
+        }
+
+        async function saveProduct() {
+            const name = document.getElementById('pName').value.trim();
+            const price = parseFloat(document.getElementById('pPrice').value);
+            const stock = parseFloat(document.getElementById('pStock').value);
+            const unit = getSelectedUnit();
+
+            if (!name) { alert("Yem nomini kiriting"); return; }
+            if (isNaN(price) || price < 0) { alert("Narxni to'g'ri kiriting"); return; }
+            if (isNaN(stock) || stock < 0) { alert("Qoldiqni to'g'ri kiriting"); return; }
+
+            if (editingProductId) {
+                await mockApi.updateProduct(editingProductId, { name, price, stock, unit });
+            } else {
+                await mockApi.addProduct({ name, price, stock, unit });
+            }
+            closeProductModal();
+            await loadAll();
+        }
+
+        async function deleteProduct() {
+            if (!editingProductId) return;
+            if (!confirm("Bu mahsulotni o'chirmoqchimisiz?")) return;
+            await mockApi.deleteProduct(editingProductId);
+            closeProductModal();
+            await loadAll();
+        }
+
+        /* ============ DEBT SALE (Qarzga) ============ */
+        function openDebtModal() {
+            document.getElementById('dName').value = '';
+            document.getElementById('dNote').value = '';
+            document.getElementById('debtOverlay').classList.add('show');
+        }
+        function closeDebtModal() {
+            document.getElementById('debtOverlay').classList.remove('show');
+        }
+        async function saveDebt() {
+            const customerName = document.getElementById('dName').value.trim();
+            const note = document.getElementById('dNote').value.trim();
+            if (!customerName) { alert("Mijoz ismini kiriting"); return; }
+            closeDebtModal();
+            await finalizeSale({ isDebt: true, customerName, note });
+        }
+
+        /* ============ QARZDORLAR (DEBTORS) ============ */
+        function renderDebtors() {
+            const container = document.getElementById('debtorsList');
+            const unpaid = sales.filter(s => s.isDebt && !s.paid).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+            if (unpaid.length === 0) {
+                container.innerHTML = `<div class="no-data">Hozircha qarzdorlar yo'q.</div>`;
+                return;
+            }
+
+            const totalDebt = unpaid.reduce((s, x) => s + x.total, 0);
+            const banner = `<div class="debt-total-banner"><span>Jami qarzlar</span><span>${formatSum(totalDebt)} so'm</span></div>`;
+
+            const rows = unpaid.map(sale => `
+    <div class="debtor-card">
+      <div class="debtor-top">
+        <div>
+          <div class="debtor-name">${escapeHtml(sale.customerName || 'Mijoz')}</div>
+          <div class="debtor-date">${formatDateReadable(sale.date)} · ${sale.time}</div>
+        </div>
+      </div>
+      ${sale.note ? `<div class="debtor-note">${escapeHtml(sale.note)}</div>` : ''}
+      <div class="debtor-items">
+        ${sale.items.map(it => `<div><span>${escapeHtml(it.name)} ×${fmtQty(it.qty, it.unit)}${it.unit === 'kg' ? 'kg' : ''}</span><span>${formatSum(it.subtotal)}</span></div>`).join('')}
+      </div>
+      <div class="debtor-foot">
+        <div class="debtor-total">${formatSum(sale.total)} so'm</div>
+        <button class="btn-settle" data-settle="${sale.id}">✓ To'ladi</button>
+      </div>
+    </div>
+  `).join('');
+
+            container.innerHTML = banner + rows;
+        }
+
+        async function settleDebt(saleId) {
+            const now = new Date();
+            await mockApi.updateSale(saleId, {
+                paid: true,
+                paidDate: todayStr(),
+                paidTime: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0')
+            });
+            await loadAll();
+            renderDebtors();
+        }
+        function openCashModal() {
+            document.getElementById('cAmount').value = '';
+            document.getElementById('cNote').value = '';
+            document.getElementById('cashOverlay').classList.add('show');
+        }
+        function closeCashModal() {
+            document.getElementById('cashOverlay').classList.remove('show');
+        }
+        /* ============ TOP SUMMARY ============ */
+        function renderTopStats() {
+            const productCountEl = document.getElementById('topProductCount');
+            const inventoryValueEl = document.getElementById('topInventoryValue');
+
+            // Jami yem turi = nechta alohida ID (mahsulot turi/card) mavjudligi.
+            // Qoldiqdagi dona soni yoki kg miqdori bu hisobga ta'sir qilmaydi.
+            const uniqueProductIds = new Set(
+                products.map(p => String(p.id)).filter(Boolean)
+            );
+            const productCardCount = uniqueProductIds.size;
+
+            // Umumiy qiymat = barcha mahsulotlarning narxi × qoldig'i.
+            const inventoryValue = products.reduce((sum, p) => {
+                return sum + ((Number(p.price) || 0) * (Number(p.stock) || 0));
+            }, 0);
+
+            if (productCountEl) {
+                productCountEl.textContent = `${productCardCount} ta`;
+            }
+            if (inventoryValueEl) inventoryValueEl.textContent = formatSum(inventoryValue);
+        }
+
+
+
+        /* ============ CHORVA YEMI NAQD PUL QO'SHISH ============ */
+        window.saveCash = async function saveCash() {
+            const amountInput = document.getElementById('cAmount');
+            const noteInput = document.getElementById('cNote');
+            const amount = parseFloat(String(amountInput?.value || '').replace(/\s/g, '').replace(',', '.'));
+            const note = (noteInput?.value || '').trim();
+
+            if (!Number.isFinite(amount) || amount <= 0) {
+                alert("Summani to'g'ri kiriting");
+                return;
+            }
+
+            const btn = document.getElementById('saveCashBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Saqlanmoqda...';
+            }
+
+            try {
+                const now = new Date();
+                await mockApi.addSale({
+                    date: todayStr(),
+                    time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'),
+                    items: [],
+                    total: amount,
+                    paymentMethod: 'cash',
+                    isDebt: false,
+                    paid: true,
+                    manual: true,
+                    note
+                });
+
+                closeCashModal();
+                await loadAll();
+            } catch (err) {
+                console.error('Naqd pul qo\'shish xatosi:', err);
+                alert("Naqd pul qo'shib bo'lmadi: " + (err?.message || err));
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "Qo'shish";
+                }
+            }
+        }
+
+        /* ============ HISTORY MODAL ============ */
+        let historyTab = 'days';
+
+
+        function renderTodaySummary() {
+            const today = todayStr();
+            const key = 'todayMoneyAdjustment_' + today;
+            const removed = Number(localStorage.getItem(key) || 0);
+
+            let cash = 0, card = 0, total = 0;
+
+            sales.forEach(s => {
+                // Manual cash entries are included in today's cash total,
+                // but they must follow the same reset baseline.
+                if (s.isDebt && !s.paid) return;
+
+                const date = s.isDebt && s.paidDate ? s.paidDate : s.date;
+                if (date !== today) return;
+
+                const amount = Number(s.total) || 0;
+                total += amount;
+
+                if ((s.paymentMethod || 'cash') === 'card') card += amount;
+                else cash += amount;
+            });
+
+            const cashRemoved = Number(localStorage.getItem('todayCashAdjustment_' + today) || 0);
+            const cardRemoved = Number(localStorage.getItem('todayCardAdjustment_' + today) || 0);
+
+            // Reset/adjustment baselines persist through page refresh.
+            const net = Math.max(0, total - removed);
+            cash = Math.max(0, cash - cashRemoved);
+            card = Math.max(0, card - cardRemoved);
+
+            // Cash/card are shown as today's actual payment totals. The main "today
+            // earned" amount uses the reset/adjustment baseline.
+            const cashEl = document.getElementById('todayCash');
+            const cardEl = document.getElementById('todayCard');
+            const summaryTotalEl = document.getElementById('todaySummaryTotal');
+            const netEl = document.getElementById('todayNet');
+            const headerTotal = document.querySelector('#todayTotal');
+
+            if (cashEl) cashEl.textContent = formatSum(cash) + " so'm";
+            if (cardEl) cardEl.textContent = formatSum(card) + " so'm";
+            if (summaryTotalEl) summaryTotalEl.textContent = formatSum(net) + " so'm";
+            if (netEl) netEl.textContent = formatSum(net) + " so'm";
+            if (headerTotal) headerTotal.textContent = formatSum(net);
+        }
+
+        function renderHistory() {
+            if (historyTab === 'days') renderHistoryDays();
+            else renderHistorySold();
+        }
+
+        function renderHistoryDays() {
+            const container = document.getElementById('historyList');
+            const today = todayStr();
+            const byDate = {};
+            sales.forEach(s => {
+                if (s.isDebt && !s.paid) return; // unpaid debts don't count as received cash yet
+                const effDate = s.isDebt ? s.paidDate : s.date;
+                if (!byDate[effDate]) byDate[effDate] = [];
+                byDate[effDate].push(s);
+            });
+            const dates = Object.keys(byDate).sort((a, b) => b.localeCompare(a));
+
+            if (dates.length === 0) {
+                container.innerHTML = `<div class="no-data">Hali to'lovlar tarixi yo'q.</div>`;
+                return;
+            }
+
+            container.innerHTML = dates.map(date => {
+                const daySales = byDate[date].sort((a, b) => (a.isDebt ? a.paidTime : a.time).localeCompare(b.isDebt ? b.paidTime : b.time));
+                const dayTotal = daySales.reduce((s, x) => s + x.total, 0);
+                const dayCash = daySales.filter(x => !x.isDebt && (x.paymentMethod || 'cash') === 'cash').reduce((s, x) => s + Number(x.total || 0), 0);
+                const dayCard = daySales.filter(x => !x.isDebt && x.paymentMethod === 'card').reduce((s, x) => s + Number(x.total || 0), 0);
+                const receipts = daySales.map(sale => {
+                    if (sale.manual) {
+                        return `
+        <div class="receipt manual">
+          <span class="rtag">Naqd pul</span>
+          <div class="rtime">${sale.time}${sale.note ? ' · ' + escapeHtml(sale.note) : ''}</div>
+          <div class="rtotal"><span>Qo'shildi</span><span>${formatSum(sale.total)} so'm</span></div>
+        </div>`;
+                    }
+                    if (sale.isDebt) {
+                        return `
+        <div class="receipt manual">
+          <span class="rtag">Qarz to'landi</span>
+          <div class="rtime">${sale.paidTime} · ${escapeHtml(sale.customerName || 'Mijoz')}</div>
+          ${sale.items.map(it => `<div class="ritem"><span>${escapeHtml(it.name)} ×${fmtQty(it.qty, it.unit)}${it.unit === 'kg' ? 'kg' : ''}</span><span>${formatSum(it.subtotal)}</span></div>`).join('')}
+          <div class="rtotal"><span>Jami</span><span>${formatSum(sale.total)} so'm${sale.paymentMethod === "card" ? " · 💳 Karta" : (sale.isDebt ? " · 🟠 Qarz" : " · 💵 Naqd")}</span></div>
+        </div>`;
+                    }
+                    return `
+      <div class="receipt">
+        <div class="rtime">${sale.time}</div>
+        ${sale.items.map(it => `<div class="ritem"><span>${escapeHtml(it.name)} ×${fmtQty(it.qty, it.unit)}${it.unit === 'kg' ? 'kg' : ''}</span><span>${formatSum(it.subtotal)}</span></div>`).join('')}
+        <div class="rtotal">
+          <span>Jami</span>
+          <span>${formatSum(sale.total)} so'm</span>
+        </div>
+        <div class="payment-history-summary">
+          <span class="payment-history-badge ${paymentClass(sale)}">${paymentLabel(sale)}</span>
+        </div>
+      </div>
+    `;
+                }).join('');
+                return `
+      <div class="day-row">
+        <div class="day-head" data-day="${date}">
+          <span class="d">${formatDateReadable(date)}</span>
+          <span class="t">${formatSum(dayTotal)} so'm</span>
+        </div>
+        <div class="history-payment-summary">
+          <span class="payment-history-badge payment-cash">💵 Naqd: ${formatSum(dayCash)} so'm</span>
+          <span class="payment-history-badge payment-card">💳 Karta: ${formatSum(dayCard)} so'm</span>
+          <span class="payment-history-badge">Jami: ${formatSum(dayTotal)} so'm</span>
+        </div>
+        <div class="day-body" id="daybody-${date}">${receipts}</div>
+      </div>
+    `;
+            }).join('');
+        }
+
+        function renderHistorySold() {
+            const container = document.getElementById('historyList');
+
+            // flatten every sold line item (excludes manual cash entries) across all sales
+            const lines = [];
+            sales.forEach(sale => {
+                if (sale.manual) return;
+                sale.items.forEach(it => lines.push({ ...it, date: sale.date, time: sale.time }));
+            });
+
+            if (lines.length === 0) {
+                container.innerHTML = `<div class="no-data">Hali sotilgan mahsulotlar yo'q.</div>`;
+                return;
+            }
+
+            // aggregate totals per product
+            const agg = {};
+            lines.forEach(it => {
+                if (!agg[it.name]) agg[it.name] = { unit: it.unit, qty: 0, revenue: 0 };
+                agg[it.name].qty += it.qty;
+                agg[it.name].revenue += it.subtotal;
+            });
+            const aggRows = Object.entries(agg)
+                .sort((a, b) => b[1].revenue - a[1].revenue)
+                .map(([name, v]) => `
+      <div class="sold-summary-row">
+        <span class="nm">${escapeHtml(name)} <span class="qv">(${fmtQty(v.qty, v.unit)}${v.unit === 'kg' ? 'kg' : ' dona'})</span></span>
+        <span class="rv">${formatSum(v.revenue)} so'm</span>
+      </div>
+    `).join('');
+
+            // chronological list, newest first
+            const chronoRows = lines
+                .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time))
+                .map(it => `
+      <div class="sold-line">
+        <div>
+          <div class="sl-name">${escapeHtml(it.name)}</div>
+          <div class="sl-meta">${formatDateReadable(it.date)} · ${it.time} · ${fmtQty(it.qty, it.unit)}${it.unit === 'kg' ? 'kg' : ' dona'}</div>
+        </div>
+        <div class="sl-amt">${formatSum(it.subtotal)} so'm</div>
+      </div>
+    `).join('');
+
+            container.innerHTML = `<div class="sold-summary">${aggRows}</div>${chronoRows}`;
+        }
+
+
+        function paymentLabel(sale) {
+            if (sale.isDebt) return '🟠 Qarz';
+            return sale.paymentMethod === 'card' ? '💳 Karta' : '💵 Naqd';
+        }
+        function paymentClass(sale) {
+            if (sale.isDebt) return 'payment-debt';
+            return sale.paymentMethod === 'card' ? 'payment-card' : 'payment-cash';
+        }
+
+
+        /* ============ DATA LOADING ============ */
+        async function loadAll() {
+            [products, sales, cart] = await Promise.all([
+                mockApi.getProducts(),
+                mockApi.getSales(),
+                mockApi.getCart()
+            ]);
+            // clean cart of stale product ids
+            Object.keys(cart).forEach(id => { if (!products.find(p => String(p.id) === String(id))) delete cart[id]; });
+            renderGrid();
+            renderCartBar();
+            renderTodayTotal();
+            renderTopStats();
+        }
+
+        /* ============ EVENTS ============ */
+        let cartBarClosed = false;
+
+        function setCartBarClosed(closed) {
+            cartBarClosed = !!closed;
+            const bar = document.getElementById('cartBar');
+            const toggle = document.getElementById('openCartBar');
+            if (!bar || !toggle) return;
+            bar.classList.toggle('is-closed', cartBarClosed);
+            toggle.classList.toggle('show', cartBarClosed && Object.keys(cart).some(id => Number(cart[id]) > 0));
+        }
+
+        document.getElementById('closeCartBar').addEventListener('click', () => setCartBarClosed(true));
+        document.getElementById('openCartBar').addEventListener('click', () => setCartBarClosed(false));
+
+        document.getElementById('searchInput').addEventListener('input', e => {
+            searchTerm = e.target.value;
+            renderGrid();
+        });
+
+        document.getElementById('addProductBtn').addEventListener('click', () => openProductModal(null));
+        document.getElementById('closeProductModal').addEventListener('click', closeProductModal);
+        document.getElementById('productOverlay').addEventListener('click', e => { if (e.target.id === 'productOverlay') closeProductModal(); });
+        document.getElementById('unitDona').addEventListener('click', () => setUnitSwitch('dona'));
+        document.getElementById('unitKg').addEventListener('click', () => setUnitSwitch('kg'));
+        document.getElementById('saveProductBtn').addEventListener('click', saveProduct);
+        document.getElementById('deleteProductBtn').addEventListener('click', deleteProduct);
+
+
+
+        document.getElementById('todaySubtractBtn2').addEventListener('click', openTodayAdjustModal);
+        document.getElementById('todayResetBtn2').addEventListener('click', resetTodayMoney);
+        document.getElementById('todayResetBtn').addEventListener('click', resetTodayMoney);
+        document.getElementById('todaySubtractBtn').addEventListener('click', openTodayAdjustModal);
+        document.getElementById('closeTodayAdjust').addEventListener('click', closeTodayAdjustModal);
+        document.getElementById('cancelTodayAdjust').addEventListener('click', closeTodayAdjustModal);
+        document.getElementById('saveTodayAdjust').addEventListener('click', saveTodayAdjustment);
+        document.getElementById('todayAdjustOverlay').addEventListener('click', e => {
+            if (e.target.id === 'todayAdjustOverlay') closeTodayAdjustModal();
+        });
+
+        document.getElementById('subtractTotalBtn').addEventListener('click', openAdjustModal);
+        document.getElementById('resetTotalBtn').addEventListener('click', resetCurrentTotal);
+        document.getElementById('closeAdjustModal').addEventListener('click', closeAdjustModal);
+        document.getElementById('cancelAdjustBtn').addEventListener('click', closeAdjustModal);
+        document.getElementById('saveAdjustBtn').addEventListener('click', saveAdjustment);
+        document.getElementById('adjustOverlay').addEventListener('click', e => {
+            if (e.target.id === 'adjustOverlay') closeAdjustModal();
+        });
+
+        document.getElementById('cancelCartBtn').addEventListener('click', cancelCart);
+        document.getElementById('cashPayBtn').addEventListener('click', () => payCart('cash'));
+        document.getElementById('cardPayBtn').addEventListener('click', () => payCart('card'));
+        document.getElementById('debtBtn').addEventListener('click', openDebtModal);
+        document.getElementById('closeDebtModal').addEventListener('click', closeDebtModal);
+        document.getElementById('debtOverlay').addEventListener('click', e => { if (e.target.id === 'debtOverlay') closeDebtModal(); });
+        document.getElementById('saveDebtBtn').addEventListener('click', saveDebt);
+
+        document.getElementById('debtorsBtn').addEventListener('click', () => {
+            renderDebtors();
+            document.getElementById('debtorsOverlay').classList.add('show');
+        });
+        document.getElementById('closeDebtorsModal').addEventListener('click', () => {
+            document.getElementById('debtorsOverlay').classList.remove('show');
+        });
+        document.getElementById('debtorsOverlay').addEventListener('click', e => { if (e.target.id === 'debtorsOverlay') document.getElementById('debtorsOverlay').classList.remove('show'); });
+        document.getElementById('debtorsList').addEventListener('click', e => {
+            const btn = e.target.closest('[data-settle]');
+            if (!btn) return;
+            settleDebt(btn.dataset.settle);
+        });
+
+        document.getElementById('addCashBtn').addEventListener('click', openCashModal);
+        document.getElementById('closeCashModal').addEventListener('click', closeCashModal);
+        document.getElementById('cashOverlay').addEventListener('click', e => { if (e.target.id === 'cashOverlay') closeCashModal(); });
+        const saveCashBtnEl = document.getElementById('saveCashBtn');
+        if (saveCashBtnEl) saveCashBtnEl.addEventListener('click', window.saveCash);
+
+        document.getElementById('historyBtn').addEventListener('click', () => {
+            historyTab = 'days';
+            document.getElementById('tabDays').classList.add('active');
+            document.getElementById('tabSold').classList.remove('active');
+            renderHistory();
+            document.getElementById('historyOverlay').classList.add('show');
+        });
+        document.getElementById('closeHistoryModal').addEventListener('click', () => {
+            document.getElementById('historyOverlay').classList.remove('show');
+        });
+        document.getElementById('historyOverlay').addEventListener('click', e => { if (e.target.id === 'historyOverlay') document.getElementById('historyOverlay').classList.remove('show'); });
+        document.querySelector('.tabs').addEventListener('click', e => {
+            const btn = e.target.closest('button[data-tab]');
+            if (!btn) return;
+            historyTab = btn.dataset.tab;
+            document.getElementById('tabDays').classList.toggle('active', historyTab === 'days');
+            document.getElementById('tabSold').classList.toggle('active', historyTab === 'sold');
+            renderHistory();
+        });
+
+        document.getElementById('historyList').addEventListener('click', e => {
+            const head = e.target.closest('.day-head');
+            if (!head) return;
+            const date = head.dataset.day;
+            document.getElementById('daybody-' + date).classList.toggle('open');
+        });
+
+
+        document.getElementById('cartItems').addEventListener('click', async e => {
+            const removeBtn = e.target.closest('[data-cart-remove]');
+            const plusBtn = e.target.closest('[data-cart-plus]');
+            const minusBtn = e.target.closest('[data-cart-minus]');
+
+            if (removeBtn) {
+                const id = String(removeBtn.dataset.cartRemove);
+                delete cart[id];
+                await mockApi.saveCart(cart);
+                renderGrid();
+                renderCartBar();
+                return;
+            }
+
+            if (plusBtn) {
+                const id = String(plusBtn.dataset.cartPlus);
+                const p = products.find(pp => String(pp.id) === id);
+                if (p) await changeQty(id, step(p.unit));
+                return;
+            }
+
+            if (minusBtn) {
+                const id = String(minusBtn.dataset.cartMinus);
+                const p = products.find(pp => String(pp.id) === id);
+                if (p) await changeQty(id, -step(p.unit));
+            }
+        });
+
+        document.getElementById('productGrid').addEventListener('change', e => {
+            const input = e.target.closest('[data-kgqty]');
+            if (!input) return;
+            setKgQtyFromGrams(input.dataset.kgqty, input.value);
+        });
+
+        document.getElementById('productGrid').addEventListener('click', async e => {
+            const plusBtn = e.target.closest('[data-plus]');
+            const minusBtn = e.target.closest('[data-minus]');
+            const editBtn = e.target.closest('[data-edit]');
+            const removeProductBtn = e.target.closest('[data-remove-product]');
+            const qtyField = e.target.closest('[data-qtyfield]');
+            const kgQty = e.target.closest('[data-kgqty]');
+
+            if (removeProductBtn) {
+                const id = removeProductBtn.dataset.removeProduct;
+                if (confirm("Bu mahsulotni o'chirmoqchimisiz?")) {
+                    await mockApi.deleteProduct(id);
+                    await loadAll();
+                }
+            } else if (plusBtn) {
+                const id = plusBtn.dataset.plus;
+                const p = products.find(pp => String(pp.id) === String(id));
+                changeQty(id, step(p.unit));
+            } else if (minusBtn) {
+                const id = minusBtn.dataset.minus;
+                const p = products.find(pp => String(pp.id) === String(id));
+                changeQty(id, -step(p.unit));
+            } else if (editBtn) {
+                const id = editBtn.dataset.edit;
+                const p = products.find(pp => String(pp.id) === String(id));
+                if (p) openProductModal(p);
+            } else if (qtyField) {
+                setExactQty(qtyField.dataset.qtyfield);
+            } else if (kgQty) {
+                kgQty.focus();
+                kgQty.select();
+            }
+        });
+
+        /* ============ DAILY REFRESH ============ */
+        setInterval(renderTodayTotal, 60000);
+
+        /* ============ INIT ============ */
+        loadAll().catch(err => {
+            console.error('Supabase xatosi:', err);
+            alert("Supabase ulanishida xatolik: " + (err.message || err));
+        });
+
+        document.addEventListener('click', function (e) {
+            const btn = e.target.closest('#todayResetBtn2, #todayResetBtn');
+            if (btn) {
+                e.preventDefault();
+                resetTodayMoney();
+            }
+        });
+
+    </script>
+</body>
+
+</html>
